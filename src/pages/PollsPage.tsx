@@ -54,7 +54,6 @@ function PollCard({ poll, onVoted }: { poll: Poll; onVoted: (pollId: string, idx
       }}
     >
       <div className="p-5">
-        {/* Header */}
         <div className="flex items-start justify-between gap-3 mb-1">
           <h3 className="font-heading text-[1rem] tracking-[2px] uppercase" style={{ color: "var(--text-1)" }}>
             {poll.title}
@@ -81,7 +80,6 @@ function PollCard({ poll, onVoted }: { poll: Poll; onVoted: (pollId: string, idx
           <p className="font-mono text-[0.72rem] text-isle-text3 mb-4 leading-relaxed">{poll.description}</p>
         )}
 
-        {/* Options */}
         <div className="flex flex-col gap-2 mt-4">
           {poll.options.map((opt, idx) => {
             const count  = poll.option_counts[idx] ?? 0;
@@ -108,7 +106,6 @@ function PollCard({ poll, onVoted }: { poll: Poll; onVoted: (pollId: string, idx
                   padding: "10px 12px",
                 }}
               >
-                {/* Progress bar */}
                 {showResults && (
                   <div
                     className="absolute inset-y-0 left-0 transition-all duration-700"
@@ -145,7 +142,6 @@ function PollCard({ poll, onVoted }: { poll: Poll; onVoted: (pollId: string, idx
           })}
         </div>
 
-        {/* Footer */}
         <div className="flex items-center gap-3 mt-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
           <div className="flex items-center gap-1.5 font-mono text-[0.62rem] text-isle-text3">
             <Users size={9} />
@@ -164,7 +160,7 @@ function PollCard({ poll, onVoted }: { poll: Poll; onVoted: (pollId: string, idx
 }
 
 export default function PollsPage() {
-  const [polls, setPolls]   = useState<Poll[]>([]);
+  const [polls, setPolls] = useState<Poll[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -184,7 +180,6 @@ export default function PollsPage() {
 
   return (
     <AppLayout>
-      {/* Header */}
       <div className="relative mb-8 overflow-hidden px-7 py-6"
         style={{
           clipPath: "polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)",

@@ -449,16 +449,13 @@ export default function ProfilePage() {
           />
         )}
 
-        {/* ── Hero banner ── */}
         <div className="relative w-full overflow-hidden h-[180px] sm:h-[240px] lg:h-[280px]" style={{ borderBottom: `1px solid ${tierColor}25` }}>
-          {/* Atmospheric tier glow */}
           <div className="absolute inset-0" style={{
             background: `radial-gradient(ellipse 90% 180% at 25% 110%, ${tierColor}22 0%, transparent 55%)`,
           }} />
           <div className="absolute inset-0" style={{
             background: `radial-gradient(ellipse 50% 100% at 75% 90%, ${tierColor}10 0%, transparent 60%)`,
           }} />
-          {/* Shimmer if not no-tier */}
           {tierColor !== "#555555" && (
             <div className="absolute inset-0 pointer-events-none" style={{
               background: `linear-gradient(125deg,${tierColor}06 0%,transparent 40%,${tierColor}05 80%,transparent 100%)`,
@@ -466,33 +463,27 @@ export default function ProfilePage() {
               animation: "shimmer-holo 5s linear infinite",
             }} />
           )}
-          {/* Subtle grid */}
           <div className="absolute inset-0 pointer-events-none" style={{
             opacity: 0.022,
             backgroundImage: `linear-gradient(${tierColor} 1px, transparent 1px), linear-gradient(90deg, ${tierColor} 1px, transparent 1px)`,
             backgroundSize: "55px 55px",
           }} />
-          {/* Bottom fade */}
           <div className="absolute bottom-0 left-0 right-0 h-40" style={{
             background: "linear-gradient(to bottom, transparent 0%, rgba(4,6,3,0.85) 60%, rgba(4,6,3,0.98) 100%)",
           }} />
-          {/* Top accent */}
           <div className="absolute top-0 left-0 right-0 h-[2px]" style={{
             background: `linear-gradient(90deg,${tierColor} 0%,${tierColor}50 25%,transparent 60%)`,
             boxShadow: `0 0 14px ${tierColor}60`,
           }} />
-          {/* Left glow bar */}
           <div className="absolute top-0 left-0 bottom-0 w-[2px]" style={{
             background: `linear-gradient(180deg,${tierColor} 0%,${tierColor}20 60%,transparent)`,
           }} />
 
-          {/* Back button */}
           <button onClick={() => navigate(-1)}
             className="absolute top-6 left-6 flex items-center gap-2 font-mono text-[0.68rem] tracking-[3px] uppercase text-isle-text3 hover:text-isle-text1 transition-colors z-10">
             <ArrowLeft size={11} /> Back
           </button>
 
-          {/* Tier watermark */}
           {profile.patreon_tier && profile.patreon_tier !== "none" && (
             <div className="absolute top-0 right-0 bottom-0 w-1/2 flex items-center justify-end pr-10 select-none pointer-events-none overflow-hidden">
               <span className="font-heading tracking-[10px] uppercase whitespace-nowrap"
@@ -503,13 +494,10 @@ export default function ProfilePage() {
           )}
         </div>
 
-        {/* ── Profile content ── */}
         <div className="max-w-4xl mx-auto px-6 lg:px-8 pb-20">
 
-          {/* Avatar + identity row */}
           <div className="flex flex-col sm:flex-row sm:items-end gap-6 mb-8 relative -mt-12 sm:-mt-[72px]" style={{ zIndex: 2 }}>
 
-            {/* Avatar */}
             <div className="relative flex-shrink-0">
               <div className="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center overflow-hidden"
                 style={{
@@ -526,7 +514,6 @@ export default function ProfilePage() {
                   </span>
                 )}
               </div>
-              {/* Tier corner pip */}
               {tierColor !== "#555555" && (
                 <div className="absolute bottom-0 right-0 w-6 h-6" style={{
                   background: tierColor,
@@ -536,9 +523,7 @@ export default function ProfilePage() {
               )}
             </div>
 
-            {/* Identity */}
             <div className="flex-1 min-w-0 pb-1">
-              {/* Badges row */}
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 {(profile as any).pack?.tag && (
                   <span className="font-mono text-[0.68rem] tracking-[2px] font-bold px-2 py-0.5"
@@ -584,7 +569,6 @@ export default function ProfilePage() {
               </p>
             </div>
 
-            {/* Action buttons */}
             <div className="flex gap-2 pb-1 flex-wrap">
               {isOwn ? (
                 <button onClick={() => navigate("/settings")}
@@ -665,7 +649,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* ── Stats row ── */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             {([
               { label: "Total Sales",     value: profile.total_sales !== null ? String(profile.total_sales) : "—", color: "#d4520a",  Icon: ShoppingBag },
@@ -700,7 +683,6 @@ export default function ProfilePage() {
             ))}
           </div>
 
-          {/* ── Achievements ── */}
           {(() => {
             const earned = ACHIEVEMENTS.filter(a => a.check(profile));
             if (earned.length === 0) return null;
@@ -725,13 +707,10 @@ export default function ProfilePage() {
             );
           })()}
 
-          {/* ── Main content ── */}
           <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
 
-            {/* Left: bio + reviews */}
             <div className="lg:col-span-2 flex flex-col gap-5">
 
-              {/* Bio */}
               <div className="relative overflow-hidden p-5"
                 style={{
                   clipPath: "polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)",
@@ -755,7 +734,6 @@ export default function ProfilePage() {
                 )}
               </div>
 
-              {/* Reviews */}
               <div className="flex-1 relative overflow-hidden"
                 style={{
                   clipPath: "polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)",
@@ -801,7 +779,6 @@ export default function ProfilePage() {
                               border: "1px solid rgba(255,255,255,0.06)",
                             }}>
                             <div className="flex items-center gap-2.5 mb-2">
-                              {/* Reviewer avatar */}
                               <div className="w-7 h-7 flex items-center justify-center flex-shrink-0 font-heading text-[0.8rem]"
                                 style={{
                                   background: `${rc}18`,
@@ -837,7 +814,6 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* Right: active listings */}
             <div className="lg:col-span-3">
               <div className="relative overflow-hidden"
                 style={{
@@ -913,7 +889,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* ── Trade History ── */}
           {tradesVisible && trades.length > 0 && (
             <div className="mt-6 relative overflow-hidden"
               style={{

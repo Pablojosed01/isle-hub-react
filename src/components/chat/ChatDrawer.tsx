@@ -76,22 +76,22 @@ function formatTime(iso: string): string {
 }
 
 export default function ChatDrawer() {
-  const [open, setOpen]           = useState(false);
-  const [input, setInput]         = useState("");
-  const [unread, setUnread]       = useState(0);
-  const [pos, setPos]             = useState(getDefaultPos);
-  const [panel, setPanel]         = useState<Panel>("chat");
-  const [friends, setFriends]     = useState<Friend[]>([]);
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [unread, setUnread] = useState(0);
+  const [pos, setPos] = useState(getDefaultPos);
+  const [panel, setPanel] = useState<Panel>("chat");
+  const [friends, setFriends] = useState<Friend[]>([]);
   const [friendsLoaded, setFriendsLoaded] = useState(false);
   const [showEmoji, setShowEmoji] = useState(false);
 
-  const panelRef     = useRef<HTMLDivElement>(null);
-  const posRef       = useRef(pos);
-  const bottomRef    = useRef<HTMLDivElement>(null);
-  const dmBottomRef  = useRef<HTMLDivElement>(null);
-  const inputRef     = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef(pos);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const dmBottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const prevCountRef = useRef(0);
-  const dragging     = useRef(false);
+  const dragging = useRef(false);
 
   const { user } = useAuthStore();
   const {
@@ -100,7 +100,7 @@ export default function ChatDrawer() {
   } = useChat();
 
   const roomMessages = messages[activeRoom] ?? [];
-  const dmConvo      = activeDmUserId ? (dmMessages[activeDmUserId] ?? []) : [];
+  const dmConvo = activeDmUserId ? (dmMessages[activeDmUserId] ?? []) : [];
 
   useEffect(() => { posRef.current = pos; }, [pos]);
 
@@ -192,14 +192,13 @@ export default function ChatDrawer() {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
   }
 
-  const canDelete   = user?.role === "admin" || user?.role === "moderator";
+  const canDelete = user?.role === "admin" || user?.role === "moderator";
   const totalUnread = unread + totalDmUnread;
-  const showInput   = panel === "chat" || (panel === "dms" && !!activeDmUserId);
-  const maxChars    = panel === "dms" ? 2000 : 500;
+  const showInput = panel === "chat" || (panel === "dms" && !!activeDmUserId);
+  const maxChars = panel === "dms" ? 2000 : 500;
 
   return (
     <>
-      {/* Floating toggle button */}
       <button
         onClick={() => setOpen(v => !v)}
         className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-[100] flex items-center justify-center w-12 h-12 text-black transition-all duration-200 hover:brightness-110 hover:scale-105 active:scale-95"
@@ -220,7 +219,6 @@ export default function ChatDrawer() {
         )}
       </button>
 
-      {/* Draggable chat panel */}
       <div
         ref={panelRef}
         className={cn(
@@ -238,11 +236,9 @@ export default function ChatDrawer() {
           boxShadow: "0 8px 64px rgba(0,0,0,0.9), 0 0 24px rgba(90,170,48,0.05)",
         }}
       >
-        {/* Top accent bar */}
         <div className="absolute top-0 left-0 right-0 h-[1px] z-10"
           style={{ background: "linear-gradient(90deg, #5aaa30 0%, rgba(90,170,48,0.35) 60%, transparent 100%)" }} />
 
-        {/* ── HEADER ── */}
         <div
           onMouseDown={onDragStart}
           className="flex items-center justify-between px-4 py-2.5 flex-shrink-0 select-none"
@@ -279,11 +275,10 @@ export default function ChatDrawer() {
           </div>
         </div>
 
-        {/* ── PANEL TABS: Chat | DMs ── */}
         <div className="flex flex-shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
           {(["chat", "dms"] as Panel[]).map(tab => {
             const active = panel === tab;
-            const color  = tab === "chat" ? "#5aaa30" : "#d4520a";
+            const color = tab === "chat" ? "#5aaa30" : "#d4520a";
             return (
               <button
                 key={tab}
@@ -309,7 +304,6 @@ export default function ChatDrawer() {
           })}
         </div>
 
-        {/* ── CHAT: room sub-tabs ── */}
         {panel === "chat" && (
           <div className="flex flex-shrink-0 px-2 py-1.5 gap-1" style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
             {ROOMS.map(r => {
@@ -332,7 +326,6 @@ export default function ChatDrawer() {
           </div>
         )}
 
-        {/* ── DMs: active conversation header ── */}
         {panel === "dms" && activeDmUserId && (
           <div
             className="flex-shrink-0 flex items-center gap-2.5 px-3 py-2.5"
@@ -350,7 +343,6 @@ export default function ChatDrawer() {
           </div>
         )}
 
-        {/* ── CHAT: messages ── */}
         {panel === "chat" && (
           <div
             className="flex-1 overflow-y-auto px-3 py-3 flex flex-col"
@@ -363,11 +355,11 @@ export default function ChatDrawer() {
               </div>
             )}
             {roomMessages.map((msg, idx) => {
-              const isOwn      = msg.userId === user?.id;
-              const tcolor     = TIER_COLOR[msg.tier] ?? "#666";
-              const badge      = ROLE_BADGE[msg.role];
-              const prev       = roomMessages[idx - 1];
-              const isGrouped  = !!prev && prev.userId === msg.userId;
+              const isOwn = msg.userId === user?.id;
+              const tcolor = TIER_COLOR[msg.tier] ?? "#666";
+              const badge = ROLE_BADGE[msg.role];
+              const prev = roomMessages[idx - 1];
+              const isGrouped = !!prev && prev.userId === msg.userId;
               const hasMention = !!user?.username && msg.content.toLowerCase().includes(`@${user.username.toLowerCase()}`);
 
               return (
@@ -381,7 +373,6 @@ export default function ChatDrawer() {
                     marginLeft: "-8px",
                   } : undefined}
                 >
-                  {/* Avatar / spacer */}
                   <div className="w-7 flex-shrink-0">
                     {!isGrouped && (
                       <Link
@@ -447,7 +438,6 @@ export default function ChatDrawer() {
           </div>
         )}
 
-        {/* ── DMs: friend list ── */}
         {panel === "dms" && !activeDmUserId && (
           <div
             className="flex-1 overflow-y-auto"
@@ -468,7 +458,7 @@ export default function ChatDrawer() {
             ) : (
               <div className="py-1">
                 {friends.map(f => {
-                  const tcolor      = TIER_COLOR[f.tier] ?? "#666";
+                  const tcolor = TIER_COLOR[f.tier] ?? "#666";
                   const unreadCount = dmUnread[f.userId] ?? 0;
                   return (
                     <button
@@ -508,7 +498,6 @@ export default function ChatDrawer() {
           </div>
         )}
 
-        {/* ── DMs: conversation thread — bubble style ── */}
         {panel === "dms" && activeDmUserId && (
           <div
             className="flex-1 overflow-y-auto px-3 py-3 flex flex-col"
@@ -521,8 +510,8 @@ export default function ChatDrawer() {
               </div>
             )}
             {dmConvo.map((msg, idx) => {
-              const isOwn     = msg.senderId === user?.id;
-              const prev      = dmConvo[idx - 1];
+              const isOwn = msg.senderId === user?.id;
+              const prev = dmConvo[idx - 1];
               const isGrouped = !!prev && prev.senderId === msg.senderId;
 
               return (
@@ -530,7 +519,6 @@ export default function ChatDrawer() {
                   key={msg.id}
                   className={cn("flex gap-2 group", isOwn ? "flex-row-reverse" : "flex-row", isGrouped ? "mt-0.5" : "mt-3.5")}
                 >
-                  {/* Avatar or spacer */}
                   {!isGrouped ? (
                     <div
                       className="w-6 h-6 flex items-center justify-center flex-shrink-0 self-end font-heading text-xs"
@@ -583,10 +571,8 @@ export default function ChatDrawer() {
           </div>
         )}
 
-        {/* ── INPUT ── */}
         {showInput && (
           <div className="flex-shrink-0" style={{ borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.25)" }}>
-            {/* Emoji picker */}
             {showEmoji && (
               <div
                 className="px-2 pt-2 pb-1 grid grid-cols-10 gap-0.5"

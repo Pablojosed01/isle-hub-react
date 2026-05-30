@@ -107,12 +107,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex" style={{ background: "var(--surface-1)" }}>
-      {/* Mobile overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 bg-black/70 z-20 lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
-      {/* Sidebar */}
       <aside
         className={cn(
           "fixed top-0 left-0 h-full z-30 flex flex-col transition-[width] duration-300 overflow-hidden",
@@ -125,7 +123,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           boxShadow: "4px 0 32px rgba(0,0,0,0.6)",
         }}
       >
-        {/* Scan-line texture */}
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 4px)",
           zIndex: 0,
@@ -137,7 +134,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         <div className="relative flex flex-col h-full" style={{ zIndex: 1 }}>
 
-          {/* Logo */}
           <div className={cn("pt-5 pb-4 flex items-center flex-shrink-0 transition-all duration-300", collapsed ? "px-[13px] justify-center" : "px-5 justify-between")}>
             {collapsed ? (
               <NavLink to="/" title="The Pit">
@@ -169,13 +165,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          {/* Separator */}
           <div className="mx-3 mb-3 flex-shrink-0" style={{
             height: "1px",
             background: "linear-gradient(90deg, rgba(90,170,48,0.3) 0%, rgba(90,170,48,0.08) 60%, transparent 100%)",
           }} />
 
-          {/* Nav */}
           <nav className="flex-1 px-2 py-2 flex flex-col gap-3 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
             {NAV_GROUPS.map(group => (
               <div key={group.label}>
@@ -251,7 +245,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </div>
             ))}
 
-            {/* Admin */}
             {(user?.role === "admin" || user?.role === "moderator") && (
               <div>
                 {!collapsed && (
@@ -324,7 +317,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             )}
           </nav>
 
-          {/* Server status widget */}
           {serverStatus && !collapsed && (
             <div className="flex-shrink-0 mx-2 mb-2 px-3 py-2 overflow-hidden"
               style={{
@@ -363,7 +355,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {/* Collapse toggle */}
           <div className="flex-shrink-0 px-2 pb-2">
             <button
               onClick={() => setCollapsed(v => !v)}
@@ -382,13 +373,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          {/* Separator */}
           <div className="mx-3 flex-shrink-0" style={{
             height: "1px",
             background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 40%, rgba(255,255,255,0.03) 100%)",
           }} />
 
-          {/* User card */}
           {user && (
             <div className={cn("flex-shrink-0 p-2", collapsed && "flex flex-col items-center gap-2")}>
               {!collapsed && (
@@ -441,7 +430,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   border: `1px solid ${tierColor}22`,
                   clipPath: "polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)",
                 }}>
-                  {/* Profile row */}
                   <Link to={`/profile/${user.username}`} onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-2.5 px-3 py-2.5 group/card hover:bg-white/[0.02] transition-colors">
                     <div className="relative flex-shrink-0">
@@ -472,7 +460,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     <MapPin size={10} style={{ color: `${tierColor}50`, flexShrink: 0 }} />
                   </Link>
 
-                  {/* Quick actions row */}
                   <div className="flex items-center" style={{ borderTop: `1px solid ${tierColor}12` }}>
                     {([
                       { to: "/profile/" + user.username, icon: Users,    label: "Profile",    color: tierColor        },
@@ -500,9 +487,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main */}
       <div className={cn("flex-1 flex flex-col min-h-screen relative transition-[margin] duration-300", mainML)}>
-        {/* Mobile topbar */}
         <header
           className="lg:hidden flex items-center gap-3 px-4 py-3 border-b sticky top-0 z-10"
           style={{ background: "#080b06", borderColor: "rgba(90,170,48,0.1)" }}
@@ -516,7 +501,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <NotificationBell />
         </header>
 
-        {/* Desktop notification bell */}
         <div className="hidden lg:flex absolute top-5 right-6 z-10">
           <NotificationBell />
         </div>
@@ -546,7 +530,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       <ChatDrawer />
 
-      {/* Mobile bottom navigation */}
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-20 flex items-stretch"
         style={{

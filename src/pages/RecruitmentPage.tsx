@@ -55,7 +55,6 @@ function PostCard({ post, onDelete, isOwn }: { post: RecruitmentPost; onDelete: 
     >
       <div className="p-5">
         <div className="flex items-start gap-4">
-          {/* Type icon */}
           <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center"
             style={{
               background: isLFP ? "rgba(90,170,48,0.1)" : "rgba(212,82,10,0.1)",
@@ -193,7 +192,6 @@ function CreatePostModal({ onClose, onCreated }: { onClose: () => void; onCreate
             </button>
           </div>
 
-          {/* Type */}
           <div className="flex gap-2 mb-5">
             {([
               { id: "looking_for_pack",  label: "Looking for Pack",  icon: Search },
@@ -318,9 +316,9 @@ function CreatePostModal({ onClose, onCreated }: { onClose: () => void; onCreate
 }
 
 export default function RecruitmentPage() {
-  const [posts, setPosts]     = useState<RecruitmentPost[]>([]);
+  const [posts, setPosts] = useState<RecruitmentPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter]   = useState<"all" | "looking_for_pack" | "pack_recruiting">("all");
+  const [filter, setFilter] = useState<"all" | "looking_for_pack" | "pack_recruiting">("all");
   const [showCreate, setShowCreate] = useState(false);
   const { user } = useAuthStore();
 
@@ -336,7 +334,6 @@ export default function RecruitmentPage() {
 
   return (
     <AppLayout>
-      {/* Header */}
       <div className="relative mb-8 overflow-hidden px-7 py-6"
         style={{
           clipPath: "polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)",
@@ -367,7 +364,6 @@ export default function RecruitmentPage() {
         </div>
       </div>
 
-      {/* Filter tabs */}
       <div className="flex gap-2 mb-6">
         {([
           { id: "all",              label: "All"         },

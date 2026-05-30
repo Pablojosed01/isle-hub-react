@@ -442,7 +442,6 @@ export default function AdminPage() {
 
   return (
     <AppLayout>
-      {/* Grant modal */}
       {grantUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/70" onClick={() => { if (!granting) { setGrantUser(null); setGrantAmount(""); } }} />
@@ -468,7 +467,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* News create/edit modal */}
       {newsModal !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/75" onClick={() => { if (!newsSaving) setNewsModal(null); }} />
@@ -533,7 +531,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* Announce modal */}
       {showAnnounce && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/70" onClick={() => { if (!announcing) setShowAnnounce(false); }} />
@@ -574,7 +571,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* Quest create/edit modal */}
       {questModal !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/75" onClick={() => { if (!questSaving) setQuestModal(null); }} />
@@ -659,7 +655,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* Event create/edit modal */}
       {eventModal !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/75" onClick={() => { if (!eventSaving) setEventModal(null); }} />
@@ -736,7 +731,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* ── Page header ── */}
       <div className="relative mb-8 overflow-hidden px-7 py-6"
         style={{
           clipPath: "polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)",
@@ -772,7 +766,6 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* RCON result */}
       {rconResult && (
         <div className="mb-6 px-4 py-3 font-mono text-[0.78rem] flex items-start gap-3"
           style={{ background: rconResult.ok ? "rgba(90,170,48,0.07)" : "rgba(255,68,68,0.07)", border: `1px solid ${rconResult.ok ? "rgba(90,170,48,0.25)" : "rgba(255,68,68,0.25)"}` }}>
@@ -797,7 +790,6 @@ export default function AdminPage() {
         <div className="py-20 flex items-center justify-center"><Loader2 size={20} className="animate-spin text-isle-text3" /></div>
       ) : (
         <>
-          {/* Tabs */}
           <div className="flex gap-0 mb-6 overflow-x-auto" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
             {TABS.map(t => {
               const Icon = t.icon;
@@ -822,10 +814,8 @@ export default function AdminPage() {
             })}
           </div>
 
-          {/* ── Overview ── */}
           {tab === "overview" && (
             <div className="flex flex-col gap-6">
-              {/* Pending orders alert */}
               {pendingOrders.length > 0 && (
                 <div className="flex items-center justify-between px-5 py-4 gap-4"
                   style={{ background: "rgba(251,191,36,0.05)", border: "1px solid rgba(251,191,36,0.25)" }}>
@@ -849,7 +839,6 @@ export default function AdminPage() {
                 </div>
               )}
 
-              {/* Key metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <StatCard label="Total Users"    value={users.length}                                        color="#d4520a" icon={Users}     />
                 <StatCard label="Banned"         value={users.filter(u => u.banned).length}                 color="#ff4444" icon={UserX}     />
@@ -859,9 +848,7 @@ export default function AdminPage() {
                 <StatCard label="Fossils in Eco" value={totalFossils.toLocaleString()}                       color="#5aaa30" icon={TrendingUp} />
               </div>
 
-              {/* Two-column: recent logs + recent transactions */}
               <div className="grid lg:grid-cols-2 gap-6">
-                {/* Recent audit log */}
                 <div style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
                   <div className="flex items-center justify-between px-5 py-3"
                     style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}>
@@ -893,7 +880,6 @@ export default function AdminPage() {
                   )}
                 </div>
 
-                {/* Recent transactions */}
                 <div style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
                   <div className="flex items-center justify-between px-5 py-3"
                     style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}>
@@ -928,7 +914,6 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Patreon tier breakdown */}
               <div style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
                 <div className="flex items-center gap-2 px-5 py-3"
                   style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}>
@@ -956,7 +941,6 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* ── Users ── */}
           {tab === "users" && (
             <>
               <div className="mb-4">
@@ -1052,7 +1036,6 @@ export default function AdminPage() {
             </>
           )}
 
-          {/* ── Listings ── */}
           {tab === "listings" && (
             listings.length === 0 ? (
               <div className="py-16 text-center" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
@@ -1103,7 +1086,6 @@ export default function AdminPage() {
             )
           )}
 
-          {/* ── Packs ── */}
           {tab === "packs" && (
             packs.length === 0 ? (
               <div className="py-16 text-center" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
@@ -1148,7 +1130,6 @@ export default function AdminPage() {
             )
           )}
 
-          {/* ── Transactions ── */}
           {tab === "transactions" && (
             transactions.length === 0 ? (
               <div className="py-16 text-center" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
@@ -1186,7 +1167,6 @@ export default function AdminPage() {
             )
           )}
 
-          {/* ── Audit Log ── */}
           {tab === "logs" && (
             logs.length === 0 ? (
               <div className="py-16 text-center" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
@@ -1217,10 +1197,8 @@ export default function AdminPage() {
             )
           )}
 
-          {/* ── Dino Orders ── */}
           {tab === "dino_orders" && (
             <>
-              {/* Filter bar */}
               <div className="flex items-center gap-3 mb-4 flex-wrap">
                 <div className="flex items-center gap-1 p-1" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
                   {(["all","pending","fulfilled","cancelled"] as OrderFilter[]).map(f => (
@@ -1342,7 +1320,6 @@ export default function AdminPage() {
             </>
           )}
 
-          {/* ── News ── */}
           {tab === "news" && (
             <>
               <div className="flex items-center justify-between mb-5">
@@ -1409,7 +1386,6 @@ export default function AdminPage() {
             </>
           )}
 
-          {/* ── Quests ── */}
           {tab === "quests" && (
             <>
               <div className="flex items-center justify-between mb-5">
@@ -1474,7 +1450,6 @@ export default function AdminPage() {
             </>
           )}
 
-          {/* ── Events ── */}
           {tab === "events" && (
             <>
               <div className="flex items-center justify-between mb-5">
@@ -1537,7 +1512,6 @@ export default function AdminPage() {
             </>
           )}
 
-          {/* ── Teleport Log ── */}
           {tab === "teleport_log" && (
             teleportLog.length === 0 ? (
               <div className="py-16 text-center" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
@@ -1600,7 +1574,6 @@ export default function AdminPage() {
         </>
       )}
 
-      {/* ── Reports ── */}
       {tab === "reports" && (
         <div>
           <p className="font-mono text-[0.65rem] tracking-[3px] uppercase text-isle-text3 mb-4">{reports.length} report{reports.length !== 1 ? "s" : ""}</p>
@@ -1673,7 +1646,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* ── Polls ── */}
       {tab === "polls" && (
         <div>
           <div className="flex items-center justify-between mb-4">
@@ -1801,7 +1773,6 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* ── Server Status ── */}
       {tab === "server_status" && (
         <div className="max-w-lg">
           <p className="font-mono text-[0.65rem] tracking-[3px] uppercase text-isle-text3 mb-4">
